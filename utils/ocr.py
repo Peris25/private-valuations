@@ -10,7 +10,7 @@ from pdf2image import convert_from_path
 from utils.mapping import get_category_and_price
 
 # Model can be swapped from the Render dashboard without a code change.
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 SYSTEM_PROMPT = (
     "You are an assistant that extracts only the vehicle registration number, make, "
