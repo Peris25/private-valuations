@@ -33,7 +33,14 @@ def private_upload():
             path = os.path.join(UPLOAD_FOLDER, filename)
             logbook.save(path)
 
-            reg, make, model, body_type, category, price = extract_vehicle_info(path)
+            try:
+                reg, make, model, body_type, category, price = extract_vehicle_info(path)
+            except Exception:
+                logging.exception("Logbook extraction failed")
+                return render_template(
+                    "form_upload.html",
+                    error="We couldn't read your logbook right now. Please try again in a few minutes.",
+                ), 503
 
             session['user'] = {
                 'firstName': first_name, 'lastName': last_name,

@@ -4,6 +4,10 @@
 
 <h2 class="mb-4 text-center" style="color: navy;">Initiate a Private Valuation</h2>
 
+{% if error %}
+<div class="alert alert-danger text-center" style="max-width: 600px; margin: 0 auto 1rem;">{{ error }}</div>
+{% endif %}
+
 <form method="POST" enctype="multipart/form-data" class="card shadow-sm p-4" style="max-width: 600px; margin: auto;">
   <div class="mb-3">
     <label class="form-label">Upload Logbook</label>
